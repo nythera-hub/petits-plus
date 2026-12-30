@@ -1,1 +1,1 @@
-# petits-plus
+# ✨ Petis Plus
