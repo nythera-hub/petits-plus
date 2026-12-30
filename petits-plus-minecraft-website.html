@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17251b">
+<meta name="description" content="Petits Plus — a Minecraft Fabric mod with useful features, custom stacks and quality-of-life improvements.">
+<title>Petits Plus | Minecraft Mod</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+:root{
+ --grass:#70a83b;--grass2:#8cc34a;--dirt:#79502f;--stone:#555c5b;--dark:#172019;
+ --panel:#222b22;--panel2:#2c382b;--cream:#f3edcf;--muted:#c0c6a9;--gold:#f2c65b;
+ --purple:#b99aff;--edge:#101710;--pixel:4px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;color:var(--cream);background-color:#263326;background-image:
+ linear-gradient(45deg,#ffffff06 25%,transparent 25%,transparent 75%,#0000000a 75%),
+ linear-gradient(45deg,#0000000a 25%,transparent 25%,transparent 75%,#ffffff06 75%);
+ background-position:0 0,12px 12px;background-size:24px 24px;
+ font-family:'VT323',monospace;font-size:21px;line-height:1.35}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,calc(100% - 34px));margin:auto}
+.pixel{font-family:'Press Start 2P',monospace;text-transform:uppercase;line-height:1.65}
+header{position:sticky;top:0;z-index:20;background:#182319ed;border-bottom:5px solid #101710;box-shadow:0 5px 0 #0005;backdrop-filter:blur(8px)}
+nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;font-family:'Press Start 2P';font-size:12px}
+.brand-icon{width:38px;height:38px;display:grid;place-items:center;background:var(--grass);color:#182319;border:4px solid #355322;box-shadow:inset 0 -6px #0002;transform:rotate(-3deg)}
+.navlinks{display:flex;gap:22px;font-size:23px;color:#d4ddb9}
+.navlinks a{transition:color .15s,transform .15s}
+.navlinks a:hover{color:var(--gold);transform:translateY(-3px)}
+.hero{padding:86px 0 74px;text-align:center;position:relative;overflow:hidden}
+.tag{display:inline-block;background:#293b27;border:3px solid #111b10;box-shadow:4px 4px #0007;padding:7px 13px;color:#b9e57b;font-size:22px}
+h1{font-size:clamp(29px,6vw,58px);margin:26px 0 14px;text-shadow:5px 5px #172019,-2px -2px #172019;letter-spacing:-2px}
+.green{color:#a7e35e}.hero p{max-width:670px;margin:0 auto 25px;color:#e0e5c8;font-size:26px;text-shadow:2px 2px #111}
+.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 17px;background:#777f79;color:#fff;border:4px solid #222b27;box-shadow:inset 0 -6px #0003,5px 5px #0008;font-size:23px;transition:transform .12s,filter .12s}
+.btn:hover{transform:translateY(-4px);filter:brightness(1.13);box-shadow:inset 0 -6px #0003,5px 9px #0008}
+.btn:active{transform:translateY(2px);box-shadow:inset 0 -3px #0003,2px 2px #0008}
+.btn.primary{background:#659b38;border-color:#263d1c;color:#fff}
+.btn.purple{background:#8062aa;border-color:#39264f}
+.scene{height:280px;max-width:890px;margin:54px auto 0;position:relative;overflow:hidden;border:6px solid #101710;box-shadow:8px 8px #0008;background:linear-gradient(#6ba7c7 0 55%,#a8c86b 55% 61%,#578a38 61% 100%)}
+.sun{position:absolute;right:13%;top:30px;width:54px;height:54px;background:#ffe58b;box-shadow:0 0 0 9px #ffe58b33;animation:sunbob 4s ease-in-out infinite}
+.cloud{position:absolute;background:#eef5e5;height:17px;width:72px;box-shadow:18px -14px #eef5e5,39px 0 #eef5e5,14px 14px #eef5e5;opacity:.85;animation:cloud 18s linear infinite}
+.cloud.c1{top:55px;left:-120px}.cloud.c2{top:115px;left:55%;transform:scale(.7);animation-duration:25s}
+.hill{position:absolute;bottom:0;width:0;height:0;border-left:130px solid transparent;border-right:130px solid transparent;border-bottom:120px solid #477b35}
+.hill.h1{left:4%}.hill.h2{right:4%;transform:scale(1.4);border-bottom-color:#3e6e31}
+.block-stack{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:flex;align-items:end;gap:0;animation:float 3s ease-in-out infinite}
+.cube{width:80px;height:80px;position:relative;border:4px solid #26301d;background:linear-gradient(#80bd46 0 24%,#79502f 24% 100%);box-shadow:inset -9px -9px #0002,inset 8px 7px #ffffff18}
+.cube:before{content:"";position:absolute;left:-4px;right:-4px;top:-15px;height:17px;background:#8fcf51;border:4px solid #26301d}
+.cube.stone{background:linear-gradient(#858c85,#555d58);height:65px}
+.cube.amethyst{background:linear-gradient(135deg,#d5a5ff,#7850a8 65%,#402b62);height:96px;width:64px}
+.spark{position:absolute;color:#fff1a6;font-size:30px;animation:sparkle 2s ease-in-out infinite}
+.spark.s1{left:28%;top:45px}.spark.s2{right:27%;top:110px;animation-delay:.7s}.spark.s3{left:39%;top:125px;animation-delay:1.2s}
+section{padding:58px 0}
+.section-head{margin-bottom:26px;text-align:center}
+.kicker{color:#b7e879;font-size:20px;letter-spacing:2px}
+h2{font-size:clamp(24px,4vw,36px);margin:7px 0;text-shadow:3px 3px #111}
+.section-head p{color:#d0d7b9;font-size:23px;margin:5px auto;max-width:700px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card,.wiki-block,.download{background:linear-gradient(135deg,#303d2d,#222c22);border:4px solid #111a10;box-shadow:6px 6px #0007;position:relative}
+.card{padding:20px;transition:transform .2s,filter .2s}
+.card:hover{transform:translateY(-7px) rotate(-.5deg);filter:brightness(1.1)}
+.card:after{content:"";position:absolute;top:0;right:0;width:13px;height:13px;background:#718b59;box-shadow:-4px 4px #111a10}
+.icon{width:48px;height:48px;display:grid;place-items:center;background:#465b37;border:3px solid #182318;font-size:27px;margin-bottom:12px;box-shadow:inset 0 -5px #0003}
+.card h3{font-size:25px;margin:0 0 6px;color:#c5f18b}
+.card p,.card li{font-size:21px;color:#d2d8bd;margin:0}
+.wiki-layout{display:grid;grid-template-columns:210px 1fr;gap:20px;align-items:start}
+.side{position:sticky;top:88px;background:#273326;border:4px solid #111a10;box-shadow:5px 5px #0007;padding:12px}
+.side strong{display:block;color:var(--gold);font-size:17px;margin:5px 8px 10px}
+.side a{display:block;padding:6px 9px;color:#d7dfc3;font-size:21px;border-left:3px solid transparent}
+.side a:hover{background:#3a4b34;border-left-color:#a9df68;color:white}
+.wiki-content{display:grid;gap:15px}
+.wiki-block{padding:20px;scroll-margin-top:90px}
+.wiki-block h3{font-size:25px;color:#c5f18b;margin:0 0 7px}
+.wiki-block p,.wiki-block li{color:#d2d8bd;font-size:21px}
+.wiki-block p{margin:4px 0}
+.wiki-block ul,.wiki-block ol{margin:7px 0;padding-left:25px}
+code{font-family:'VT323';font-size:21px;background:#151e15;color:#d5c3ff;border:1px solid #4d5944;padding:1px 5px}
+.note{margin-top:12px;padding:10px 13px;background:#514222;border:3px solid #241d10;color:#fff0bd}
+.download{text-align:center;padding:35px 20px;background:linear-gradient(135deg,#3b4e2d,#263a2d)}
+.download p{font-size:23px;color:#d9e1c4;max-width:600px;margin:8px auto 22px}
+footer{margin-top:40px;padding:24px 0;background:#172019;border-top:5px solid #101710;color:#c0c9ad;font-size:19px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(35px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.show{opacity:1;transform:translateY(0)}
+@keyframes float{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-12px)}}
+@keyframes sunbob{0%,100%{transform:translateY(0)}50%{transform:translateY(9px)}}
+@keyframes cloud{from{translate:0 0}to{translate:1100px 0}}
+@keyframes sparkle{0%,100%{opacity:.15;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.3) rotate(35deg)}}
+@media(max-width:760px){.navlinks{display:none}.grid{grid-template-columns:1fr 1fr}.wiki-layout{grid-template-columns:1fr}.side{position:static;display:flex;overflow:auto;gap:4px;align-items:center}.side strong{display:none}.side a{white-space:nowrap}.hero{padding-top:62px}.scene{height:220px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.wrap{width:calc(100% - 24px)}.brand{font-size:10px}.cube{width:58px;height:58px}.cube.amethyst{width:48px;height:72px}.cube.stone{height:48px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header><nav class="wrap">
+ <a class="brand" href="#home"><span class="brand-icon">P+</span> PETITS PLUS</a>
+ <div class="navlinks"><a href="#features">Features</a><a href="#wiki">Wiki</a><a href="#downloads">Downloads</a></div>
+</nav></header>
+<main id="home">
+<section class="hero wrap">
+ <span class="tag">✦ A MINECRAFT FABRIC MOD ✦</span>
+ <h1 class="pixel">SMALL FEATURES.<br><span class="green">BIG IMPROVEMENTS.</span></h1>
+ <p>Make Minecraft feel better with useful quality-of-life features, extra mechanics and customizable gameplay improvements.</p>
+ <div class="actions">
+  <a class="btn primary" href="https://modrinth.com/mod/petits-plus" target="_blank" rel="noopener">⬇ MODRINTH</a>
+  <a class="btn purple" href="https://www.curseforge.com/minecraft/mc-mods/petits-plus/preview" target="_blank" rel="noopener">◈ CURSEFORGE</a>
+ </div>
+ <div class="scene" aria-label="Pixel-art Minecraft inspired landscape">
+  <div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div>
+  <div class="hill h1"></div><div class="hill h2"></div>
+  <span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span>
+  <div class="block-stack"><div class="cube stone"></div><div class="cube"></div><div class="cube amethyst"></div><div class="cube"></div><div class="cube stone"></div></div>
+ </div>
+</section>
+<section id="features" class="wrap">
+ <div class="section-head reveal"><div class="kicker pixel">WHAT'S INSIDE</div><h2 class="pixel">A BETTER WAY TO PLAY</h2><p>A collection of little additions designed to make everyday Minecraft gameplay smoother.</p></div>
+ <div class="grid">
+  <article class="card reveal"><div class="icon">🛠️</div><h3>Equipment repair</h3><p>Repair equipped armor with experience and an amethyst shard. Customize repair settings.</p></article>
+  <article class="card reveal"><div class="icon">📦</div><h3>Custom stack sizes</h3><p>Increase item stack limits and configure individual items, including very large stacks.</p></article>
+  <article class="card reveal"><div class="icon">⛏️</div><h3>Vein mining</h3><p>Mine connected ore blocks more conveniently with a sneak action.</p></article>
+  <article class="card reveal"><div class="icon">🌲</div><h3>Tree chopping</h3><p>Chop connected logs in one go and spend less time clearing trees.</p></article>
+  <article class="card reveal"><div class="icon">🌱</div><h3>Auto-replanting</h3><p>Harvest mature crops and replant them in the same interaction.</p></article>
+  <article class="card reveal"><div class="icon">✨</div><h3>Extra XP mechanics</h3><p>Discover combat combos, meditation and additional ways to earn experience.</p></article>
+  <article class="card reveal"><div class="icon">🧲</div><h3>Item magnet</h3><p>Attract nearby dropped items with an optional gameplay feature.</p></article>
+  <article class="card reveal"><div class="icon">🚪</div><h3>Double doors</h3><p>Open and close paired doors together for a small but handy improvement.</p></article>
+  <article class="card reveal"><div class="icon">⚙️</div><h3>Configurable</h3><p>Enable or disable supported features and adjust settings through Mod Menu.</p></article>
+ </div>
+</section>
+<section id="wiki" class="wrap">
+ <div class="section-head reveal"><div class="kicker pixel">PLAYER GUIDE</div><h2 class="pixel">THE WIKI</h2><p>Guides and information, all on one page. No extra pages to load.</p></div>
+ <div class="wiki-layout">
+  <aside class="side reveal"><strong class="pixel">CONTENTS</strong><a href="#repair">🛠 Armor repair</a><a href="#stacks">📦 Stack sizes</a><a href="#mining">⛏ Vein mining</a><a href="#trees">🌲 Tree chopping</a><a href="#crops">🌱 Crop harvesting</a><a href="#xp">✨ Experience</a><a href="#commands">⌨ Commands</a><a href="#config">⚙ Configuration</a><a href="#install">📥 Installation</a></aside>
+  <div class="wiki-content">
+   <article class="wiki-block reveal" id="repair"><h3>🛠️ Armor repair</h3><p>Hold an amethyst shard in your main hand and right-click while wearing damaged armor to repair your equipped pieces.</p><ul><li>Repair cost: experience points.</li><li>The amethyst shard is consumed when used.</li><li>Sneak + right-click targets the item in your offhand.</li><li>The repair item can be changed in the mod configuration.</li></ul></article>
+   <article class="wiki-block reveal" id="stacks"><h3>📦 Custom stack sizes</h3><p>Increase stack limits and set custom values for individual items.</p><ul><li>Adjust stack settings in the configuration menu.</li><li>Use a global multiplier or configure a specific item.</li><li>Very large stacks may affect compatibility with other mods and servers.</li></ul><div class="note">⚠ Back up important worlds before experimenting with very large stacks or changing stack limits.</div></article>
+   <article class="wiki-block reveal" id="mining"><h3>⛏️ Vein mining</h3><p>Sneak while mining an ore with a pickaxe to mine connected blocks of the same ore. A maximum block limit helps avoid unexpectedly large operations.</p></article>
+   <article class="wiki-block reveal" id="trees"><h3>🌲 Tree chopping</h3><p>Sneak and chop a log with an axe to break connected logs of the same wood type. Be careful around wooden builds, since connected logs may also be affected.</p></article>
+   <article class="wiki-block reveal" id="crops"><h3>🌱 Crop harvesting</h3><p>Right-click a mature supported crop to harvest it and replant it automatically.</p></article>
+   <article class="wiki-block reveal" id="xp"><h3>✨ Experience features</h3><p>Earn additional experience through supported mechanics such as combat combos, meditation and harvesting. Features can be enabled or disabled in the configuration.</p></article>
+   <article class="wiki-block reveal" id="commands"><h3>⌨️ Commands</h3><p>Examples from the current feature set:</p><ul><li><code>/petitsplus trier</code> — sort your inventory.</li><li><code>/petitsplus poubelle</code> — destroy the item in your main hand.</li><li><code>/petitsplus vision</code> — toggle night vision.</li><li><code>/petitsplus chapeau</code> — put the held item on your head.</li></ul><div class="note">Command availability and syntax may vary between mod versions.</div></article>
+   <article class="wiki-block reveal" id="config"><h3>⚙️ Configuration</h3><p>Install Mod Menu to access the Petits Plus configuration screen. Manage supported features, repair options and stack-size settings. Some settings may require a world restart or server-side configuration.</p></article>
+   <article class="wiki-block reveal" id="install"><h3>📥 Installation</h3><ol><li>Install the matching Minecraft version and Fabric Loader.</li><li>Install Fabric API if required by the release.</li><li>Download the Petits Plus <code>.jar</code>.</li><li>Place it in your Minecraft <code>mods</code> folder.</li><li>Launch Minecraft with your Fabric profile.</li></ol><p>For the configuration screen, also install a compatible version of Mod Menu. Check the dependencies listed on the download page for your release.</p></article>
+  </div>
+ </div>
+</section>
+<section id="downloads" class="wrap reveal">
+ <div class="download">
+  <div class="kicker pixel">GET THE MOD</div><h2 class="pixel">READY TO UPGRADE?</h2>
+  <p>Choose your platform and download Petits Plus. Check the project page for supported game versions, dependencies and the latest release.</p>
+  <div class="actions"><a class="btn primary" href="https://modrinth.com/mod/petits-plus" target="_blank" rel="noopener">⬇ MODRINTH</a><a class="btn purple" href="https://www.curseforge.com/minecraft/mc-mods/petits-plus/preview" target="_blank" rel="noopener">◈ CURSEFORGE</a></div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 PETITS PLUS</span><span>Not affiliated with Mojang or Microsoft.</span><span>Small features. Big improvements. ✦</span></div></footer>
+<script>
+const observer = new IntersectionObserver((entries)=>{
+ entries.forEach((entry)=>{
+  if(entry.isIntersecting){entry.target.classList.add('show');observer.unobserve(entry.target);}
+ });
+},{threshold:0.12,rootMargin:'0px 0px -35px 0px'});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*75+'ms';observer.observe(el);});
+</script>
+</body>
+</html>
